@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">QuickSend</string>
+    <string name="tagline">Fast offline file transfer between phones</string>
+    <string name="zero_internet_badge">Zero internet usage</string>
+
+    <string name="send">Send</string>
+    <string name="receive">Receive</string>
+    <string name="send_subtitle">Photos, videos, music &amp; installed apps</string>
+    <string name="receive_subtitle">Waiting for the other phone to find you</string>
+
+    <string name="permissions_title">Permissions</string>
+    <string name="permissions_hint">QuickSend asks for each permission inside the app. Nothing is modified; files are transferred bit-by-bit without any change.</string>
+    <string name="grant">Enable</string>
+    <string name="granted">Allowed</string>
+    <string name="not_granted">Not allowed</string>
+    <string name="grant_all">Enable all permissions</string>
+    <string name="perm_storage_title">File access</string>
+    <string name="perm_storage_msg">QuickSend needs access to your photos, videos and music to let you pick and send them. Files are never changed or deleted. Allow it?</string>
+    <string name="perm_nearby_title">Nearby devices</string>
+    <string name="perm_nearby_msg">To find the other phone and transfer over Wi-Fi &amp; Bluetooth without internet, QuickSend needs the nearby-devices permission. Allow it?</string>
+    <string name="perm_install_title">Install permission</string>
+    <string name="perm_install_msg">Android only allows installing received apps if you enable "Install unknown apps" for QuickSend. On the next screen, turn the switch on.</string>
+
+    <string name="select_files">Select files</string>
+    <string name="filter_all">All</string>
+    <string name="filter_images">Photos</string>
+    <string name="filter_videos">Videos</string>
+    <string name="filter_audio">Music</string>
+    <string name="filter_apps">Apps</string>
+    <string name="selected_summary">%1$d selected • %2$s</string>
+    <string name="continue_btn">Continue</string>
+    <string name="nothing_selected">Nothing selected yet</string>
+
+    <string name="waiting_connection">Waiting for connection…</string>
+    <string name="visible_hint">This phone is discoverable by nearby devices</string>
+    <string name="tap_to_connect">Tap the sender phone to connect</string>
+    <string name="devices_found">Nearby devices</string>
+    <string name="connection_request">The device "%1$s" wants to connect. Allow it?</string>
+    <string name="connected_to">Connected to %1$s</string>
+    <string name="waiting_files">Connected! Waiting for files…</string>
+    <string name="sending_files">Sending files…</string>
+    <string name="receiving_files">Receiving files…</string>
+    <string name="transfer_complete">Transfer complete!</string>
+    <string name="save_location_hint">Received files are saved in Download/QuickSend</string>
+
+    <string name="ask_yes">Yes</string>
+    <string name="ask_no">No</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="done">Finish</string>
+    <string name="retry">Try again</string>
+
+    <string name="install_btn">Install</string>
+    <string name="open_btn">Open</string>
+    <string name="install_started">Installing…</string>
+    <string name="install_success">App installed</string>
+    <string name="install_failed">Installation failed</string>
+    <string name="integrity_ok">Integrity check: intact</string>
+    <string name="integrity_bad">Integrity check: MISMATCH!</string>
+    <string name="speed_format">%1$s/s</string>
+
+    <string name="connection_failed">Connection failed</string>
+    <string name="disconnected">Connection lost</string>
+    <string name="storage_required">Please enable file access first</string>
+    <string name="nearby_required">Please enable nearby-devices permission first</string>
+    <string name="transfer_failed">Transfer failed</string>
+    <string name="files_sent">%1$d files sent</string>
+    <string name="files_received">%1$d files received</string>
+
+    <string name="choose_language">Choose language</string>
+    <string name="language">Language</string>
+    <string name="footer">%1$s • Works fully offline</string>
+    <string name="sending_file_of">Sending file %1$d of %2$d</string>
+    <string name="receiving_file_of">Receiving file %1$d of %2$d</string>
+    <string name="incoming_from">Incoming from %1$s</string>
+    <string name="self_name">This phone: %1$s</string>
+</resources>

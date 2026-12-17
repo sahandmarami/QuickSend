@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">کوییک‌سند</string>
+    <string name="tagline">انتقال سریع فایل بین گوشی‌ها، بدون اینترنت</string>
+    <string name="zero_internet_badge">بدون هیچ مصرف اینترنت</string>
+
+    <string name="send">ارسال</string>
+    <string name="receive">دریافت</string>
+    <string name="send_subtitle">عکس، فیلم، آهنگ و برنامه‌های نصب‌شده</string>
+    <string name="receive_subtitle">منتظر بمانید تا گوشی مقابل شما را پیدا کند</string>
+
+    <string name="permissions_title">دسترسی‌ها</string>
+    <string name="permissions_hint">کوییک‌سند هر دسترسی را داخل خود برنامه از شما می‌پرسد. هیچ فایلی دستکاری نمی‌شود؛ فایل‌ها بیت‌به‌بیت و بدون تغییر منتقل می‌شوند.</string>
+    <string name="grant">فعال‌سازی</string>
+    <string name="granted">مجاز</string>
+    <string name="not_granted">مجاز نیست</string>
+    <string name="grant_all">فعال‌سازی همه‌ی دسترسی‌ها</string>
+    <string name="perm_storage_title">دسترسی به فایل‌ها</string>
+    <string name="perm_storage_msg">برای انتخاب و ارسال عکس‌ها، ویدیوها و آهنگ‌ها، کوییک‌سند باید به فایل‌های گوشی دسترسی داشته باشد. هیچ فایلی تغییر یا حذف نمی‌شود. اجازه می‌دهید؟</string>
+    <string name="perm_nearby_title">اتصال به دستگاه‌های نزدیک</string>
+    <string name="perm_nearby_msg">برای پیدا کردن گوشی مقابل و انتقال فایل با وای‌فای و بلوتوث و بدون اینترنت، به این دسترسی نیاز داریم. این فقط برای انتقال مستقیم است. اجازه می‌دهید؟</string>
+    <string name="perm_install_title">اجازه‌ی نصب برنامه</string>
+    <string name="perm_install_msg">اندروید اجازه‌ی نصب برنامه‌های دریافت‌شده را فقط وقتی می‌دهد که گزینه‌ی «نصب برنامه‌های ناشناس» برای کوییک‌سند فعال باشد. در صفحه‌ی بعد این گزینه را روشن کنید.</string>
+
+    <string name="select_files">انتخاب فایل‌ها</string>
+    <string name="filter_all">همه</string>
+    <string name="filter_images">عکس‌ها</string>
+    <string name="filter_videos">ویدیوها</string>
+    <string name="filter_audio">آهنگ‌ها</string>
+    <string name="filter_apps">برنامه‌ها</string>
+    <string name="selected_summary">%1$d فایل انتخاب شد • %2$s</string>
+    <string name="continue_btn">ادامه</string>
+    <string name="nothing_selected">هنوز چیزی انتخاب نشده است</string>
+
+    <string name="waiting_connection">در انتظار اتصال…</string>
+    <string name="visible_hint">این گوشی برای دستگاه‌های نزدیک قابل شناسایی است</string>
+    <string name="tap_to_connect">برای اتصال، روی گوشی فرستنده ضربه بزنید</string>
+    <string name="devices_found">دستگاه‌های نزدیک</string>
+    <string name="connection_request">دستگاه «%1$s» می‌خواهد به شما متصل شود. اجازه می‌دهید؟</string>
+    <string name="connected_to">متصل شد به %1$s</string>
+    <string name="waiting_files">متصل شد! در انتظار دریافت فایل‌ها…</string>
+    <string name="sending_files">در حال ارسال فایل‌ها…</string>
+    <string name="receiving_files">در حال دریافت فایل‌ها…</string>
+    <string name="transfer_complete">انتقال کامل شد!</string>
+    <string name="save_location_hint">فایل‌های دریافت‌شده در Download/QuickSend ذخیره می‌شوند</string>
+
+    <string name="ask_yes">بله</string>
+    <string name="ask_no">خیر</string>
+    <string name="ok">باشه</string>
+    <string name="cancel">لغو</string>
+    <string name="done">پایان</string>
+    <string name="retry">تلاش دوباره</string>
+
+    <string name="install_btn">نصب</string>
+    <string name="open_btn">باز کردن</string>
+    <string name="install_started">در حال نصب…</string>
+    <string name="install_success">برنامه نصب شد</string>
+    <string name="install_failed">نصب ناموفق بود</string>
+    <string name="integrity_ok">بررسی سلامت: فایل سالم است</string>
+    <string name="integrity_bad">بررسی سلامت: ناهمخوانی!</string>
+    <string name="speed_format">%1$s بر ثانیه</string>
+
+    <string name="connection_failed">اتصال ناموفق بود</string>
+    <string name="disconnected">اتصال قطع شد</string>
+    <string name="storage_required">اول دسترسی فایل‌ها را فعال کنید</string>
+    <string name="nearby_required">اول دسترسی دستگاه‌های نزدیک را فعال کنید</string>
+    <string name="transfer_failed">انتقال ناموفق بود</string>
+    <string name="files_sent">%1$d فایل ارسال شد</string>
+    <string name="files_received">%1$d فایل دریافت شد</string>
+
+    <string name="choose_language">زبان را انتخاب کنید</string>
+    <string name="language">زبان</string>
+    <string name="footer">%1$s • کاملاً بدون اینترنت</string>
+    <string name="sending_file_of">ارسال فایل %1$d از %2$d</string>
+    <string name="receiving_file_of">دریافت فایل %1$d از %2$d</string>
+    <string name="incoming_from">ورودی از %1$s</string>
+    <string name="self_name">این گوشی: %1$s</string>
+</resources>

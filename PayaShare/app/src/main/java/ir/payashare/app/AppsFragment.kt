@@ -108,7 +108,12 @@ class AppsFragment : Fragment() {
         tvAppsEmpty.visibility = View.GONE
         lifecycleScope.launch {
             apps = withContext(Dispatchers.IO) {
-                MediaUtils.installedApps(ctx, false)
+                try {
+                    MediaUtils.installedApps(ctx, false)
+                } catch (e: Throwable) {
+                    // even on unexpected memory problems never crash the tab
+                    emptyList()
+                }
             }
             shown = apps
             adapter.notifyDataSetChanged()
@@ -119,7 +124,7 @@ class AppsFragment : Fragment() {
                     if (sizeScanCancelled) break
                     chunk.map { a ->
                         async {
-                            a.dataSize = DataAccess.appDataSize(ctx, a.pkg)
+                            try { a.dataSize = DataAccess.appDataSize(ctx, a.pkg) } catch (e: Throwable) { }
                         }
                     }.awaitAll()
                     lifecycleScope.launch(Dispatchers.Main) {

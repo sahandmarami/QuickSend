@@ -107,20 +107,21 @@ class AppsFragment : Fragment() {
         val ctx = requireContext()
         tvAppsEmpty.visibility = View.GONE
         lifecycleScope.launch {
+            // Load ALL apps once (user + system); the "system apps" switch filters locally.
             apps = withContext(Dispatchers.IO) {
                 try {
-                    MediaUtils.installedApps(ctx, false)
+                    MediaUtils.installedApps(ctx, true)
                 } catch (e: Throwable) {
                     // even on unexpected memory problems never crash the tab
                     emptyList()
                 }
             }
-            shown = apps
-            adapter.notifyDataSetChanged()
-            tvAppsEmpty.visibility = if (shown.isEmpty()) View.VISIBLE else View.GONE
+            filter()
             sizeScanCancelled = false
+            // Data-size scan only for user apps (system apps are not sendable)
+            val scanTargets = apps.filter { !it.isSystem }
             lifecycleScope.launch(Dispatchers.IO) {
-                for (chunk in apps.chunked(6)) {
+                for (chunk in scanTargets.chunked(6)) {
                     if (sizeScanCancelled) break
                     chunk.map { a ->
                         async {
@@ -137,7 +138,11 @@ class AppsFragment : Fragment() {
 
     private fun filter() {
         val q = etSearch.text?.toString()?.trim()?.lowercase() ?: ""
-        shown = apps.filter { it.pkg.contains(q) || it.label.lowercase().contains(q) }
+        val showSys = try { swSystem.isChecked } catch (e: Exception) { false }
+        shown = apps.filter {
+            (showSys || !it.isSystem) &&
+                (it.pkg.contains(q) || it.label.lowercase().contains(q))
+        }
         adapter.notifyDataSetChanged()
         tvAppsEmpty.visibility = if (shown.isEmpty()) View.VISIBLE else View.GONE
     }

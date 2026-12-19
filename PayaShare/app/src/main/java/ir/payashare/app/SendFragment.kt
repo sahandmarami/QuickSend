@@ -53,6 +53,7 @@ class SendFragment : Fragment() {
     private lateinit var tvEmpty: TextView
     private lateinit var chipsWrap: LinearLayout
     private lateinit var tvScanHint: TextView
+    private lateinit var btnPickFiles: TextView
 
     private val pickFiles = registerForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
         if (uris == null) return@registerForActivityResult
@@ -99,6 +100,7 @@ class SendFragment : Fragment() {
         tvEmpty = view.findViewById(R.id.tvEmpty)
         chipsWrap = view.findViewById(R.id.chipsWrap)
         tvScanHint = view.findViewById(R.id.tvScanHint)
+        btnPickFiles = view.findViewById(R.id.btnPickFiles)
 
         adapter = FileAdapter()
         recycler.layoutManager = LinearLayoutManager(requireContext())
@@ -110,12 +112,17 @@ class SendFragment : Fragment() {
         tabs.addTab(tabs.newTab().setText(R.string.cat_music))
         tabs.addTab(tabs.newTab().setText(R.string.cat_files))
         tabs.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
-            override fun onTabSelected(t: TabLayout.Tab) { tab = t.position; refreshList() }
+            override fun onTabSelected(t: TabLayout.Tab) {
+                tab = t.position
+                // The "pick any file" button belongs to the Files tab only
+                btnPickFiles.visibility = if (tab == 3) View.VISIBLE else View.GONE
+                refreshList()
+            }
             override fun onTabUnselected(t: TabLayout.Tab) { }
             override fun onTabReselected(t: TabLayout.Tab) { }
         })
 
-        view.findViewById<TextView>(R.id.btnPickFiles).setOnClickListener {
+        btnPickFiles.setOnClickListener {
             pickFiles.launch(arrayOf("*/*"))
         }
 

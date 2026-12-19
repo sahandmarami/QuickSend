@@ -3,6 +3,7 @@ package ir.payashare.app
 import android.os.Bundle
 import android.view.View
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.LocaleListCompat
@@ -32,9 +33,24 @@ class MainActivity : AppCompatActivity() {
         }
         if (savedInstanceState == null) show(sendFragment)
 
-        // SHAREit-style twin circles jump to their tabs
-        findViewById<View>(R.id.btnCircleSend).setOnClickListener { nav.selectedItemId = R.id.nav_send }
-        findViewById<View>(R.id.btnCircleReceive).setOnClickListener { nav.selectedItemId = R.id.nav_receive }
+        // SHAREit-style twin circles jump to their tabs — and if the tab is
+        // already open, they RESTART discovery/listening so every tap does
+        // something visible (previously setting the same selectedItemId was a
+        // no-op and the big Send button appeared completely dead).
+        findViewById<View>(R.id.btnCircleSend).setOnClickListener {
+            if (nav.selectedItemId == R.id.nav_send) {
+                startDiscovery()
+            } else {
+                nav.selectedItemId = R.id.nav_send
+            }
+        }
+        findViewById<View>(R.id.btnCircleReceive).setOnClickListener {
+            if (nav.selectedItemId == R.id.nav_receive) {
+                startListening()
+            } else {
+                nav.selectedItemId = R.id.nav_receive
+            }
+        }
 
         findViewById<TextView>(R.id.btnLangFa).setOnClickListener {
             AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags("fa"))
@@ -79,6 +95,20 @@ class MainActivity : AppCompatActivity() {
 
     private fun show(f: Fragment) {
         supportFragmentManager.beginTransaction().replace(R.id.container, f).commitAllowingStateLoss()
+    }
+
+    private fun startDiscovery() {
+        val name = Session.deviceName()
+        try { Session.nearby.startDiscover(name) } catch (e: Exception) { }
+        try { Session.tcp.startDiscover(name) } catch (e: Exception) { }
+        Toast.makeText(this, getString(R.string.scanning), Toast.LENGTH_SHORT).show()
+    }
+
+    private fun startListening() {
+        val name = Session.deviceName()
+        try { Session.nearby.startListen(name) } catch (e: Exception) { }
+        try { Session.tcp.startListen(name) } catch (e: Exception) { }
+        Toast.makeText(this, getString(R.string.waiting_conn), Toast.LENGTH_SHORT).show()
     }
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {

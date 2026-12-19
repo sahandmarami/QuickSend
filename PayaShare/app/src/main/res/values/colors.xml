@@ -1,18 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="primary">#00897B</color>
-    <color name="primary_dark">#00695C</color>
-    <color name="primary_deep">#004D40</color>
+    <color name="primary">#1E6FFF</color>
+    <color name="primary_dark">#1257D1</color>
+    <color name="primary_deep">#0A3FA0</color>
     <color name="on_primary">#FFFFFF</color>
-    <color name="primary_container">#B2DFDB</color>
-    <color name="on_primary_container">#00332C</color>
+    <color name="primary_container">#DCE9FF</color>
+    <color name="on_primary_container">#0A3FA0</color>
     <color name="accent">#FFB300</color>
-    <color name="surface">#F7FAF9</color>
-    <color name="on_surface">#12211F</color>
-    <color name="surface_variant">#E0EEEB</color>
-    <color name="error_color">#C62828</color>
-    <color name="ok_color">#2E7D32</color>
+    <color name="gradient_end">#7B3FF2</color>
+    <color name="receive_start">#FF7A3D</color>
+    <color name="receive_end">#FFA53D</color>
+    <color name="surface">#F0F4FA</color>
+    <color name="card">#FFFFFF</color>
+    <color name="on_surface">#101828</color>
+    <color name="text_secondary">#667085</color>
+    <color name="surface_variant">#E3E9F4</color>
+    <color name="error_color">#D92D20</color>
+    <color name="ok_color">#12B76A</color>
     <color name="white">#FFFFFF</color>
-    <color name="icon_bg">#00897B</color>
-    <color name="track">#CDE5E1</color>
+    <color name="icon_bg">#1E6FFF</color>
+    <color name="track">#D5DFEE</color>
+    <color name="header_text">#D9E4FF</color>
+    <color name="cat_images">#FFB300</color>
+    <color name="cat_videos">#1E6FFF</color>
+    <color name="cat_music">#7B3FF2</color>
+    <color name="cat_files">#12B76A</color>
 </resources>

@@ -10,7 +10,12 @@
 
 | لینک | توضیح |
 |---|---|
-| **[دانلود PayaShare v1.1 (APK)](https://github.com/sahandmarami/QuickSend/releases/download/v1.1/PayaShare-v1.1.apk)** | دانلود مستقیم — با باز کردن این لینک فایل همان‌جا دانلود می‌شود |
+| **[دانلود PayaShare v1.2 (APK) — آخرین نسخه](https://github.com/sahandmarami/QuickSend/releases/download/v1.2/PayaShare-v1.2.apk)** | دانلود مستقیم — با باز کردن این لینک فایل همان‌جا دانلود می‌شود |
+| [صفحه‌ی Releases](https://github.com/sahandmarami/QuickSend/releases/tag/v1.2) | لیست تغییرات نسخه ۱.۲ |
+
+**نسخه ۱.۲:** همه‌ی برنامه‌های نصب‌شده حالا در تب «برنامه‌ها» نمایش داده می‌شوند (قبلاً فقط سیستمی‌ها می‌آمدند) + رفع بی‌عملکردی دکمه‌ها + کلید نمایش برنامه‌های سیستمی کار می‌کند + رابط کاربری بهبود یافت.
+اگر لینک بالا در مرورگر گوشی باز نشد، اول [صفحه‌ی Releases](https://github.com/sahandmarami/QuickSend/releases/tag/v1.2) را باز کنید و روی فایل `PayaShare-v1.2.apk` در بخش **Assets** بزنید.
+[نسخه قبلی v1.1](https://github.com/sahandmarami/QuickSend/releases/tag/v1.1)
 | [صفحه‌ی Releases](https://github.com/sahandmarami/QuickSend/releases/tag/v1.1) | همه‌ی نسخه‌ها و لیست تغییرات |
 
 **نسخه ۱.۱:** رابط کاربری جدید به سبک SHAREit + رفع کرش بخش «برنامه‌ها» + انتقال دیتای بازی‌ها.

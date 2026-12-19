@@ -18,18 +18,38 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="16dp"
+                android:layout_marginStart="12dp"
+                android:layout_marginEnd="12dp"
+                android:layout_marginTop="10dp"
                 android:orientation="vertical"
                 android:gravity="center"
-                android:background="@drawable/bg_header"
+                android:background="@drawable/bg_rounded_gradient"
                 android:padding="24dp">
 
-                <ImageView
-                    android:id="@+id/imgRadar"
-                    android:layout_width="72dp"
-                    android:layout_height="72dp"
-                    android:src="@drawable/ic_receive"
-                    android:contentDescription="@string/tab_receive" />
+                <FrameLayout
+                    android:layout_width="140dp"
+                    android:layout_height="140dp">
+
+                    <View
+                        android:layout_width="140dp"
+                        android:layout_height="140dp"
+                        android:background="@drawable/bg_ring" />
+
+                    <View
+                        android:layout_width="100dp"
+                        android:layout_height="100dp"
+                        android:layout_gravity="center"
+                        android:background="@drawable/bg_circle_receive" />
+
+                    <ImageView
+                        android:id="@+id/imgRadar"
+                        android:layout_width="42dp"
+                        android:layout_height="42dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_receive"
+                        app:tint="@color/white"
+                        android:contentDescription="@string/tab_receive" />
+                </FrameLayout>
 
                 <TextView
                     android:id="@+id/tvRecvStatus"
@@ -49,36 +69,50 @@
                     android:layout_marginTop="6dp"
                     android:gravity="center"
                     android:text="@string/engine_nearby"
-                    android:textColor="#D7F2EE"
+                    android:textColor="@color/header_text"
                     android:textSize="12sp" />
             </LinearLayout>
 
-            <com.google.android.material.materialswitch.MaterialSwitch
-                android:id="@+id/swCompat"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="20dp"
-                android:layout_marginEnd="20dp"
-                android:text="@string/compat_toggle" />
+                android:orientation="vertical"
+                android:background="@drawable/bg_card"
+                android:layout_marginStart="12dp"
+                android:layout_marginEnd="12dp"
+                android:layout_marginTop="10dp"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:paddingTop="4dp"
+                android:paddingBottom="6dp">
 
-            <TextView
-                android:id="@+id/tvNetHint"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="20dp"
-                android:layout_marginEnd="20dp"
-                android:text="@string/same_network_hint"
-                android:textColor="@color/on_surface"
-                android:textSize="12sp"
-                android:visibility="gone" />
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/swCompat"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/compat_toggle"
+                    android:textColor="@color/on_surface"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/tvNetHint"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingBottom="8dp"
+                    android:text="@string/same_network_hint"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12sp"
+                    android:visibility="gone" />
+            </LinearLayout>
 
             <TextView
                 android:id="@+id/tvIncoming"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="20dp"
-                android:layout_marginEnd="20dp"
-                android:layout_marginTop="12dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:layout_marginTop="14dp"
+                android:layout_marginBottom="4dp"
                 android:text="@string/received_title"
                 android:textColor="@color/primary_dark"
                 android:textSize="14sp"
@@ -92,6 +126,8 @@
         android:layout_height="0dp"
         android:layout_weight="1"
         android:clipToPadding="false"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
         android:paddingBottom="8dp" />
 
     <LinearLayout
@@ -99,6 +135,10 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
+        android:background="@drawable/bg_card"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:layout_marginBottom="8dp"
         android:padding="14dp"
         android:visibility="gone">
 
@@ -106,7 +146,7 @@
             android:id="@+id/tvActionTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="@color/primary_dark"
+            android:textColor="@color/on_surface"
             android:textSize="14sp"
             android:textStyle="bold" />
 
@@ -123,23 +163,37 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:layout_marginTop="8dp">
+            android:layout_marginTop="10dp">
 
-            <com.google.android.material.button.MaterialButton
+            <TextView
                 android:id="@+id/btnInstall"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:layout_marginEnd="6dp"
-                android:text="@string/install_btn" />
+                android:layout_marginEnd="5dp"
+                android:gravity="center"
+                android:background="@drawable/bg_btn_gradient"
+                android:paddingTop="13dp"
+                android:paddingBottom="13dp"
+                android:text="@string/install_btn"
+                android:textColor="@color/white"
+                android:textSize="14sp"
+                android:textStyle="bold" />
 
-            <com.google.android.material.button.MaterialButton
+            <TextView
                 android:id="@+id/btnRestore"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:layout_marginStart="6dp"
-                android:text="@string/restore_btn" />
+                android:layout_marginStart="5dp"
+                android:gravity="center"
+                android:background="@drawable/bg_pill_outline"
+                android:paddingTop="13dp"
+                android:paddingBottom="13dp"
+                android:text="@string/restore_btn"
+                android:textColor="@color/primary_dark"
+                android:textSize="14sp"
+                android:textStyle="bold" />
         </LinearLayout>
     </LinearLayout>
 </LinearLayout>

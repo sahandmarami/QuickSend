@@ -32,6 +32,10 @@ class MainActivity : AppCompatActivity() {
         }
         if (savedInstanceState == null) show(sendFragment)
 
+        // SHAREit-style twin circles jump to their tabs
+        findViewById<View>(R.id.btnCircleSend).setOnClickListener { nav.selectedItemId = R.id.nav_send }
+        findViewById<View>(R.id.btnCircleReceive).setOnClickListener { nav.selectedItemId = R.id.nav_receive }
+
         findViewById<TextView>(R.id.btnLangFa).setOnClickListener {
             AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags("fa"))
         }

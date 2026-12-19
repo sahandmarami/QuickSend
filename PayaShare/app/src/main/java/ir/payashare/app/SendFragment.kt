@@ -181,7 +181,7 @@ class SendFragment : Fragment() {
             val chip = TextView(requireContext())
             chip.text = d.name
             chip.setPadding(28, 10, 28, 10)
-            chip.setBackgroundResource(R.drawable.bg_pill)
+            chip.setBackgroundResource(R.drawable.bg_pill_blue)
             chip.setTextColor(resources.getColor(R.color.primary_dark, null))
             chip.textSize = 13f
             chip.setOnClickListener { Session.connectDevice(d.id) }
@@ -231,20 +231,24 @@ class SendFragment : Fragment() {
         tvEmpty.visibility = View.GONE
         loadJob = lifecycleScope.launch {
             val items = withContext(Dispatchers.IO) {
-                when (t) {
-                    0 -> MediaUtils.images(ctx).map { r ->
-                        val f = r.path?.let { File(it) }?.takeIf { it.exists() && it.canRead() }
-                        SendItem(f?.absolutePath ?: r.uri.toString(), r.name, r.size, ItemKind.IMAGE, f, if (f == null) r.uri else null)
+                try {
+                    when (t) {
+                        0 -> MediaUtils.images(ctx).map { r ->
+                            val f = r.path?.let { File(it) }?.takeIf { it.exists() && it.canRead() }
+                            SendItem(f?.absolutePath ?: r.uri.toString(), r.name, r.size, ItemKind.IMAGE, f, r.uri)
+                        }
+                        1 -> MediaUtils.videos(ctx).map { r ->
+                            val f = r.path?.let { File(it) }?.takeIf { it.exists() && it.canRead() }
+                            SendItem(f?.absolutePath ?: r.uri.toString(), r.name, r.size, ItemKind.VIDEO, f, r.uri)
+                        }
+                        2 -> MediaUtils.audio(ctx).map { r ->
+                            val f = r.path?.let { File(it) }?.takeIf { it.exists() && it.canRead() }
+                            SendItem(f?.absolutePath ?: r.uri.toString(), r.name, r.size, ItemKind.AUDIO, f, r.uri)
+                        }
+                        else -> emptyList()
                     }
-                    1 -> MediaUtils.videos(ctx).map { r ->
-                        val f = r.path?.let { File(it) }?.takeIf { it.exists() && it.canRead() }
-                        SendItem(f?.absolutePath ?: r.uri.toString(), r.name, r.size, ItemKind.VIDEO, f, if (f == null) r.uri else null)
-                    }
-                    2 -> MediaUtils.audio(ctx).map { r ->
-                        val f = r.path?.let { File(it) }?.takeIf { it.exists() && it.canRead() }
-                        SendItem(f?.absolutePath ?: r.uri.toString(), r.name, r.size, ItemKind.AUDIO, f, if (f == null) r.uri else null)
-                    }
-                    else -> emptyList()
+                } catch (e: Throwable) {
+                    emptyList()
                 }
             }
             lists[t] = items
@@ -374,7 +378,9 @@ class SendFragment : Fragment() {
         }
 
         inner class VH(v: View) : RecyclerView.ViewHolder(v) {
+            val circle: View = v.findViewById(R.id.viewCircle)
             val img: ImageView = v.findViewById(R.id.imgType)
+            val thumbView: com.google.android.material.imageview.ShapeableImageView = v.findViewById(R.id.imgThumb)
             val name: TextView = v.findViewById(R.id.tvName)
             val size: TextView = v.findViewById(R.id.tvSize)
             val cb: androidx.appcompat.widget.AppCompatCheckBox = v.findViewById(R.id.cbPick)
@@ -391,14 +397,7 @@ class SendFragment : Fragment() {
             val item = items[position]
             h.name.text = item.name
             h.size.text = DataAccess.human(h.itemView.context, item.size)
-            val iconRes = when (item.kind) {
-                ItemKind.IMAGE -> R.drawable.ic_image
-                ItemKind.VIDEO -> R.drawable.ic_video
-                ItemKind.AUDIO -> R.drawable.ic_music
-                else -> R.drawable.ic_file
-            }
-            h.img.setImageResource(iconRes)
-            h.img.setColorFilter(resources.getColor(R.color.primary, null))
+            bindIcon(h, item)
             h.cb.setOnCheckedChangeListener(null)
             h.cb.isChecked = selected.contains(item.key)
             h.cb.setOnCheckedChangeListener { _, c ->
@@ -411,6 +410,57 @@ class SendFragment : Fragment() {
                 h.cb.isChecked = c
                 updateFooter()
             }
+        }
+
+        private fun bindIcon(h: VH, item: SendItem) {
+            val wantThumb = (item.kind == ItemKind.IMAGE || item.kind == ItemKind.VIDEO) && item.uri != null
+            if (wantThumb) {
+                val bmp = MediaUtils.peekThumb(item.uri!!)
+                if (bmp != null) {
+                    showThumb(h, bmp)
+                    return
+                }
+            }
+            showIcon(h, item.kind)
+            if (wantThumb) {
+                val uri = item.uri!!
+                h.itemView.tag = uri
+                val view = h
+                lifecycleScope.launch {
+                    val b = withContext(Dispatchers.IO) { MediaUtils.thumb(requireContext(), uri) }
+                    if (b != null && isAdded && view.itemView.tag == uri) showThumb(view, b)
+                }
+            } else {
+                h.itemView.tag = null
+            }
+        }
+
+        private fun showThumb(h: VH, bmp: android.graphics.Bitmap) {
+            h.circle.visibility = View.GONE
+            h.img.visibility = View.GONE
+            h.thumbView.visibility = View.VISIBLE
+            h.thumbView.setImageBitmap(bmp)
+        }
+
+        private fun showIcon(h: VH, kind: ItemKind) {
+            h.circle.visibility = View.VISIBLE
+            h.thumbView.visibility = View.GONE
+            h.img.visibility = View.VISIBLE
+            val bgRes = when (kind) {
+                ItemKind.IMAGE -> R.drawable.bg_circle_amber
+                ItemKind.VIDEO -> R.drawable.bg_circle_blue
+                ItemKind.AUDIO -> R.drawable.bg_circle_purple
+                else -> R.drawable.bg_circle_green
+            }
+            val iconRes = when (kind) {
+                ItemKind.IMAGE -> R.drawable.ic_image
+                ItemKind.VIDEO -> R.drawable.ic_video
+                ItemKind.AUDIO -> R.drawable.ic_music
+                else -> R.drawable.ic_file
+            }
+            h.circle.setBackgroundResource(bgRes)
+            h.img.setImageResource(iconRes)
+            h.img.setColorFilter(0xFFFFFFFF.toInt())
         }
     }
 }
